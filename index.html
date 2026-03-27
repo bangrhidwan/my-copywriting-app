@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19 Pintu Psikologi — AI Copywriting Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* (CSS sama seperti yang kamu punya, tidak perlu diubah) */
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --border: #2a2a3a;
+    --accent: #c9a84c;
+    --accent2: #e8c97a;
+    --red: #e05252;
+    --green: #52c77a;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(224,82,82,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  input, textarea, select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+  select option {
+    background: var(--surface2);
+  }
+  .tone-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tone-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    transition: all 0.2s;
+  }
+  .tone-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tone-btn.active {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 14px;
+    transition: all 0.2s;
+  }
+  .filter-btn.active-all { border-color: var(--accent); color: var(--accent); background: rgba(201,168,76,0.1); }
+  .filter-btn.active-survival { border-color: #e05252; color: #e05252; background: rgba(224,82,82,0.1); }
+  .filter-btn.active-ego { border-color: #9b7fe8; color: #9b7fe8; background: rgba(155,127,232,0.1); }
+  .filter-btn.active-makna { border-color: #52c77a; color: #52c77a; background: rgba(82,199,122,0.1); }
+  .generate-btn {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    border: none;
+    border-radius: 10px;
+    color: #0a0a0f;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 16px 32px;
+    width: 100%;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .generate-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+  }
+  .generate-btn:active { transform: translateY(0); }
+  .generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 48px;
+    color: var(--muted);
+  }
+  .loading.show { display: block; }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text {
+    font-size: 14px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+  .results { display: none; }
+  .results.show { display: block; }
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .results-meta {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .lapis-section {
+    margin-bottom: 32px;
+  }
+  .lapis-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lapis-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .lapis-survival .lapis-dot { background: var(--red); }
+  .lapis-ego .lapis-dot { background: #9b7fe8; }
+  .lapis-makna .lapis-dot { background: var(--green); }
+  .lapis-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .lapis-survival .lapis-title { color: var(--red); }
+  .lapis-ego .lapis-title { color: #9b7fe8; }
+  .lapis-makna .lapis-title { color: var(--green); }
+  .lapis-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: auto;
+  }
+  .pintu-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .pintu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .pintu-card:hover { border-color: rgba(201,168,76,0.3); }
+  .pintu-card-header {
+    padding: 14px 18px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pintu-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .lapis-survival .pintu-number { background: rgba(224,82,82,0.15); color: var(--red); }
+  .lapis-ego .pintu-number { background: rgba(155,127,232,0.15); color: #9b7fe8; }
+  .lapis-makna .pintu-number { background: rgba(82,199,122,0.15); color: var(--green); }
+  .pintu-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .pintu-body {
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .copy-block {
+    border-radius: 8px;
+    padding: 14px;
+    position: relative;
+  }
+  .copy-block.surga {
+    background: rgba(82,199,122,0.06);
+    border: 1px solid rgba(82,199,122,0.15);
+  }
+  .copy-block.neraka {
+    background: rgba(224,82,82,0.06);
+    border: 1px solid rgba(224,82,82,0.15);
+  }
+  .copy-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .copy-block.surga .copy-label { color: var(--green); }
+  .copy-block.neraka .copy-label { color: var(--red); }
+  .copy-headline {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .copy-body {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 10px;
+    padding: 4px 8px;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+  .error-msg {
+    background: rgba(224,82,82,0.1);
+    border: 1px solid rgba(224,82,82,0.3);
+    border-radius: 8px;
+    color: var(--red);
+    font-size: 14px;
+    padding: 16px;
+    margin-top: 16px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .pintu-body { grid-template-columns: 1fr; }
+    .form-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-badge">AI Copywriting Tool</div>
+    <h1>19 Pintu Psikologi</h1>
+    <p>Masukkan produk kamu, pilih tone, dan AI akan generate headline + body copy berdasarkan 19 pintu motivasi manusia — versi surga & neraka.</p>
+  </div>
+
+  <div class="form-card">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nama Produk</label>
+        <input type="text" id="produk" placeholder="contoh: Ebook Public Speaking" />
+      </div>
+      <div class="form-group">
+        <label>Target Audience</label>
+        <input type="text" id="audience" placeholder="contoh: Karyawan usia 25-35 tahun" />
+      </div>
+      <div class="form-group full">
+        <label>Deskripsi Singkat Produk</label>
+        <textarea id="deskripsi" placeholder="Jelaskan apa produk ini, manfaat utamanya, dan apa yang membuatnya unik..."></textarea>
+      </div>
+      <div class="form-group full">
+        <label>Tone / Gaya Bahasa</label>
+        <div class="tone-grid" id="toneGrid">
+          <button class="tone-btn active" data-tone="Casual & Relatable">Casual & Relatable</button>
+          <button class="tone-btn" data-tone="Formal & Profesional">Formal & Profesional</button>
+          <button class="tone-btn" data-tone="Emosional & Menggerakkan">Emosional & Menggerakkan</button>
+          <button class="tone-btn" data-tone="Provokatif & Menantang">Provokatif & Menantang</button>
+          <button class="tone-btn" data-tone="Inspiratif & Motivasional">Inspiratif & Motivasional</button>
+          <button class="tone-btn" data-tone="Spiritual & Bermakna">Spiritual & Bermakna</button>
+        </div>
+      </div>
+    </div>
+    <button class="generate-btn" id="generateBtn">✦ Generate 19 Pintu Psikologi</button>
+    <div class="error-msg" id="errorMsg"></div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Membuka pintu-pintu psikologi...</div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="results-header">
+      <div class="results-title" id="resultsTitle">Hasil Generate</div>
+      <div class="results-meta" id="resultsMeta"></div>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active-all" onclick="filterLapis('all', this)">Semua (19)</button>
+      <button class="filter-btn" onclick="filterLapis('survival', this)">🔴 Survival (6)</button>
+      <button class="filter-btn" onclick="filterLapis('ego', this)">🟣 Ego (7)</button>
+      <button class="filter-btn" onclick="filterLapis('makna', this)">🟢 Makna (6)</button>
+    </div>
+    <div id="resultsContent"></div>
+  </div>
+
+</div>
+
+<script>
+const PINTU = {
+  survival: {
+    label: 'LAPIS 1 — SURVIVAL',
+    desc: 'Hidup atau Mati',
+    pintu: [
+      'Aman vs Terancam',
+      'Sehat vs Sakit',
+      'Kenyang vs Lapar',
+      'Tidur/Istirahat Nyaman vs Capek/Lelah',
+      'Seks & Kebutuhan Biologis',
+      'Keuangan Terjamin vs Kekurangan'
+    ]
+  },
+  ego: {
+    label: 'LAPIS 2 — EGO',
+    desc: 'Dihargai atau Direndahkan',
+    pintu: [
+      'Status, Prestise & Gaya Hidup Mewah',
+      'Bangga vs Malu',
+      'Pengakuan & Validasi',
+      'Diterima vs Ditolak',
+      'Cinta & Relationship',
+      'Tampil & Eksis vs FOMO',
+      'Kontrol vs Tidak Berdaya'
+    ]
+  },
+  makna: {
+    label: 'LAPIS 3 — MAKNA',
+    desc: 'Berarti atau Sia-sia',
+    pintu: [
+      'Hubungan dengan Tuhan & Akhirat',
+      'Pertumbuhan Diri',
+      'Warisan & Legacy',
+      'Kontribusi & Kebermanfaatan',
+      'Amanah & Tanggung Jawab',
+      'Visi & Tujuan Hidup'
+    ]
+  }
+};
+
+const LOADING_MSGS = [
+  'Membuka pintu-pintu psikologi...',
+  'Menyentuh sisi terdalam manusia...',
+  'Meracik surga dan neraka copywriting...',
+  'Hampir selesai, sabar ya...'
+];
+
+let selectedTone = 'Casual & Relatable';
+let currentFilter = 'all';
+let loadingInterval;
+
+// Tone selector
+document.getElementById('toneGrid').addEventListener('click', e => {
+  if (!e.target.classList.contains('tone-btn')) return;
+  document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  selectedTone = e.target.dataset.tone;
+});
+
+function filterLapis(lapis, btn) {
+  currentFilter = lapis;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn';
+  });
+  btn.className = `filter-btn active-${lapis}`;
+
+  document.querySelectorAll('.lapis-section').forEach(section => {
+    if (lapis === 'all' || section.dataset.lapis === lapis) {
+      section.style.display = 'block';
+    } else {
+      section.style.display = 'none';
+    }
+  });
+}
+
+function startLoadingAnim() {
+  let i = 0;
+  const el = document.getElementById('loadingText');
+  el.textContent = LOADING_MSGS[0];
+  loadingInterval = setInterval(() => {
+    i = (i + 1) % LOADING_MSGS.length;
+    el.textContent = LOADING_MSGS[i];
+  }, 2000);
+}
+
+function stopLoadingAnim() {
+  clearInterval(loadingInterval);
+}
+
+async function generate() {
+  const produk = document.getElementById('produk').value.trim();
+  const audience = document.getElementById('audience').value.trim();
+  const deskripsi = document.getElementById('deskripsi').value.trim();
+  const errorMsg = document.getElementById('errorMsg');
+
+  errorMsg.classList.remove('show');
+
+  if (!produk || !audience) {
+    errorMsg.textContent = 'Isi nama produk dan target audience dulu ya!';
+    errorMsg.classList.add('show');
+    return;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  document.getElementById('loading').classList.add('show');
+  document.getElementById('results').classList.remove('show');
+  startLoadingAnim();
+
+  try {
+    const response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        produk,
+        audience,
+        deskripsi,
+        tone: selectedTone,
+      }),
+    });
+
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.error || 'Gagal generate');
+    }
+
+    const parsed = await response.json();
+    renderResults(parsed, produk, audience);
+  } catch (err) {
+    errorMsg.textContent = 'Gagal generate. Coba lagi ya!';
+    errorMsg.classList.add('show');
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    document.getElementById('loading').classList.remove('show');
+    stopLoadingAnim();
+  }
+}
+
+function renderResults(data, produk, audience) {
+  document.getElementById('resultsTitle').textContent = produk;
+  document.getElementById('resultsMeta').textContent = `${audience} · ${selectedTone}`;
+
+  const container = document.getElementById('resultsContent');
+  container.innerHTML = '';
+
+  let globalNum = 1;
+
+  ['survival', 'ego', 'makna'].forEach(lapis => {
+    const info = PINTU[lapis];
+    const items = data[lapis] || [];
+
+    const section = document.createElement('div');
+    section.className = `lapis-section lapis-${lapis}`;
+    section.dataset.lapis = lapis;
+
+    section.innerHTML = `
+      <div class="lapis-header">
+        <div class="lapis-dot"></div>
+        <div class="lapis-title">${info.label}</div>
+        <div class="lapis-desc">${info.desc}</div>
+      </div>
+      <div class="pintu-grid" id="grid-${lapis}"></div>
+    `;
+
+    container.appendChild(section);
+
+    const grid = section.querySelector(`#grid-${lapis}`);
+
+    items.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'pintu-card';
+
+      const surgaId = `surga-${lapis}-${idx}`;
+      const nerakaId = `neraka-${lapis}-${idx}`;
+
+      card.innerHTML = `
+        <div class="pintu-card-header">
+          <div class="pintu-number">${globalNum}</div>
+          <div class="pintu-name">${item.pintu}</div>
+        </div>
+        <div class="pintu-body">
+          <div class="copy-block surga">
+            <div class="copy-label">🔥 Surga</div>
+            <div class="copy-headline">${item.surga.headline}</div>
+            <div class="copy-body">${item.surga.body}</div>
+            <button class="copy-btn" onclick="copyText('${surgaId}', this)">Salin</button>
+            <span id="${surgaId}" style="display:none">${item.surga.headline}\n${item.surga.body}</span>
+          </div>
+          <div class="copy-block neraka">
+            <div class="copy-label">😨 Neraka</div>
+            <div class="copy-headline">${item.neraka.headline}</div>
+            <div class="copy-body">${item.neraka.body}</div>
+            <button class="copy-btn" onclick="copyText('${nerakaId}', this)">Salin</button>
+            <span id="${nerakaId}" style="display:none">${item.neraka.headline}\n${item.neraka.body}</span>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+      globalNum++;
+    });
+  });
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Disalin';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Salin';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
